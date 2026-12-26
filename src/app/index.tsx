@@ -4,12 +4,19 @@ import { FlatList, Platform, Pressable, StyleSheet, Text, TextInput, View } from
 import ItemCard from '@/components/ItemCard';
 import { useItems } from '@/context/ItemsContext';
 export default function Index() {
-  const { items } = useItems();
+  const { items, loaded } = useItems();
   const [search, setSearch] = useState('');
   const waiting = items.filter((item) => !item.claimed).length;
   const filtered = items.filter((item) =>
     item.title.toLowerCase().includes(search.toLowerCase()),
   );
+  if (!loaded) {
+    return (
+      <View style={styles.screen}>
+        <Text>Loading…</Text>
+      </View>
+    );
+  }
   return (
     <View style={styles.screen}>
       <Text style={styles.count}>
