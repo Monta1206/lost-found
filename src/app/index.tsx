@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     padding: 16,
-    backgroundColor: '#f3f4f6',
+    backgroundColor: '#eef2ff',
   },
   count: {
     color: '#6b7280',
@@ -84,8 +84,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   button: {
-    backgroundColor: '#2563eb',
-    borderRadius: 8,
+    backgroundColor: '#16a34a',
+    borderRadius: 20,
     padding: 14,
     alignItems: 'center',
   },
