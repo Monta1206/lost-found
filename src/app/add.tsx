@@ -1,10 +1,19 @@
 import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
+import * as FileSystem from 'expo-file-system/legacy';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useItems } from '@/context/ItemsContext';
 type Coords = { latitude: number; longitude: number };
+const PHOTOS_DIR = FileSystem.documentDirectory + 'photos/';
+async function keepPhoto(uri: string) {
+  await FileSystem.makeDirectoryAsync(PHOTOS_DIR, { intermediates: true });
+  const name = uri.split('/').pop() || 'photo.jpg';
+  const dest = PHOTOS_DIR + Date.now() + '-' + name;
+  await FileSystem.copyAsync({ from: uri, to: dest });
+  return dest;
+}
 export default function AddScreen() {
   const { addItem } = useItems();
   const [title, setTitle] = useState('');
@@ -19,7 +28,7 @@ export default function AddScreen() {
       quality: 0.5,
     });
     if (!result.canceled) {
-      setPhotoUri(result.assets[0].uri);
+      setPhotoUri(await keepPhoto(result.assets[0].uri));
     }
   }
   async function takePhoto() {
@@ -30,7 +39,7 @@ export default function AddScreen() {
     }
     const result = await ImagePicker.launchCameraAsync({ allowsEditing: true, quality: 0.5 });
     if (!result.canceled) {
-      setPhotoUri(result.assets[0].uri);
+      setPhotoUri(await keepPhoto(result.assets[0].uri));
     }
   }
   async function useMyLocation() {
